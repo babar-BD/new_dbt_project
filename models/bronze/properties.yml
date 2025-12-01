@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: bronze_date
+    config:
+      materialized: view
+
+  - name: bronze_product
+    config:
+      materialized: view
+
+  - name: bronze_sales
+    columns:
+      - name: sales_id
+        description: "Unique identifier for each sale"
+        tests:
+          - not_null
+          - unique
+      - name: gross_amount
+        description: "Gross amount of the sale"
+        data_tests:
+          - generic_non_negative
+      - name: net_amount
+        description: "Net amount of the sale after discounts"
+        data_tests:
+          - generic_non_negative
+
+  - name: bronze_store
+    columns:
+      - name: store_sk
+        description: "Surrogate key for the store"
+        tests:
+          - not_null
+          - unique
+      - name: store_name
+        description: "Store name"
+        tests:
+          - accepted_values:
+              values: ['Megamart Manhatten', 'Megamart Brooooklyn', 'Megamart Austin', 'Megamart San Jose', 'Megamart Toronto']
+          
+

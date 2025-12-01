@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: databricks_source              # logical dbt source name
+    database: dbt_tutorial_dev          # catalog (top-level in your screenshot)
+    schema: source                      # schema that holds these tables
+    loader: databricks
+    description: "Raw tables in dbt_tutorial_dev.source"
+
+    tables:
+      - name: dim_customer
+        description: "Customer dimension table in Databricks"
+
+      - name: dim_date
+        description: "Date dimension table in Databricks"
+
+      - name: dim_product
+        description: "Product dimension table in Databricks"
+
+      - name: dim_store
+        description: "Store dimension table in Databricks"
+
+      - name: fact_sales
+        description: "Sales fact table in Databricks"
+
+      - name: fact_returns
+        description: "Returns fact table in Databricks"
